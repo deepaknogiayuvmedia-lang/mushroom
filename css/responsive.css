@@ -1,42 +1,46 @@
-@media (max-width:1100px){
-.header nav{gap:11px}.header{gap:11px}.header nav a{font-size:.71rem}.social span{display:none}
+@media (max-width: 900px) {
+  .site-header { column-gap: 1rem; }
+  .site-header nav { gap: .9rem; }
+  .header-social { padding-inline: .55rem; }
+  .split { gap: 2rem; }
 }
-@media (max-width:900px){
-.header{inset:12px 12px auto;min-height:60px}.header.scrolled{top:6px}.social{margin-left:auto}
-.menu-toggle{display:block;background:transparent;color:var(--ivory);border:1px solid var(--line);padding:6px 12px;font-size:.85rem}
-.header nav{display:none;position:fixed;inset:80px 0 0;overflow:auto;background:#111d12;align-content:start;padding:30px 25px 55px}
-.header nav.open{display:grid}.header nav a{width:max-content;font:500 clamp(1.8rem,5vw,3rem)/1 var(--serif)}
-body.menu-open{overflow:hidden;background:#111d12}
-body.menu-open::before{content:"";position:fixed;inset:0;background:#111d12;z-index:19}
-.hero-image{background-position:61% center}
-.growth{height:335svh}
+@media (max-width: 680px) {
+  .site-header { min-height: 0; grid-template-columns: 1fr auto; row-gap: .65rem; padding: .8rem 1rem .65rem; }
+  .brand { font-size: 1.11rem; }
+  .site-header .brand { gap: .45rem; }
+  .site-header .brand img { height: 2.5rem; }
+  .site-header nav { grid-row: 2; grid-column: 1/-1; gap: .4rem .75rem; justify-content: space-between; flex-wrap: wrap; }
+  .site-header nav a, .header-social { font-size: .73rem; }
+  .header-social { grid-row: 1; grid-column: 2; }
+  .hero-copy, .closing-copy { padding-top: 7.3rem; }
+  h1 { font-size: clamp(3.5rem, 11vw, 4.6rem); }
+  h2 { font-size: clamp(2.95rem, 10vw, 4rem); }
+  .eyebrow { letter-spacing: .125em; }
+  .eyebrow span { width: .85rem; margin-inline: .3rem; }
+  .hero-description { max-width: 16rem; }
+  .split { grid-template-columns: 1fr; gap: 1.55rem; }
+  .anatomy .specimen, .diaries .editorial-photo { grid-row: 2; }
+  .editorial { padding: 3.5rem 0; }
+  .intro, .nutrition { padding: 4rem 1.25rem; }
+  .closing { min-height: max(650px, 100svh); }
+  .hero h1 { font-size: clamp(3.15rem, 11vw, 4.6rem); }
+  .editorial, .intro, .nutrition { padding-top: 7.25rem; }
+  .intro-inner, .nutrition-inner, .editorial > .shell { top: 7.25rem; }
+  .cultivation .steps { columns: 2; column-gap: 1.4rem; }
+  .cultivation .steps li { break-inside: avoid; font-size: .9rem; line-height: 1.48; }
+  .cultivation .section-copy > p { line-height: 1.48; }
+  .diary-photo img { max-height: 28svh; object-fit: cover; }
+  .closing .site-footer {
+    position: absolute; bottom: 38svh; inset-inline: 0;
+    justify-content: center; background: transparent; color: var(--forest);
+  }
+  .closing .site-footer nav { justify-content: center; }
+  .section-copy, .intro-inner, .nutrition-inner { text-shadow: 0 0 5px var(--ivory), 0 0 12px var(--ivory); }
+  html[data-render-mode] :is(.section-copy, .nutrition-inner, .intro-inner)::before { inset-inline: 0; background: #f7f3e9b0; }
 }
-@media (max-width:680px){
-html{scroll-padding-top:75px}
-.split{grid-template-columns:1fr;gap:32px}
-.section{padding-block:66px}
-.hero{min-height:100svh}
-.hero-inner{padding:126px var(--pad) 113px}
-.hero-image{background-position:64% center}
-.hero-shade{background:linear-gradient(90deg,#09130be8 0%,#09130b8c 72%,#09130b47),linear-gradient(0deg,#09130b 0%,transparent 28%)}
-.hero-note{display:none}.hero h1{font-size:clamp(3.05rem,12.5vw,5.4rem)}
-.section-head{display:block}
-.section-label,.eyebrow{letter-spacing:.145em}
-.sticky-media{position:static}.story-media img,.feature img{aspect-ratio:1.3}
-.farm-photo img{aspect-ratio:1.3}
-.farm-info{grid-template-columns:1fr;gap:8px}
-.growth-sticky{min-height:480px}
-.growth-inner{padding-block:84px 20px}
-.growth h2{font-size:clamp(2.75rem,11vw,4.4rem)}
-.growth-controls{min-height:175px}
-.footer-top{display:block}.footer-links{margin-top:28px;justify-content:start;grid-template-columns:auto auto}
+@media (max-width: 680px) and (prefers-reduced-motion: no-preference) {
+  html[data-render-mode] :is(.anatomy .specimen,.cultivation .editorial-photo) { display: none; }
 }
-@media (prefers-reduced-motion:reduce){
-*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-.growth,.growth-sticky{height:auto;min-height:0}
-.growth-sticky{position:relative}
-.spores{display:none}
+@media (max-width: 355px) {
+  .header-social { font-size: .68rem; }
 }
-html.no-motion .growth,html.no-motion .growth-sticky{height:auto;min-height:0}
-html.no-motion .growth-sticky{position:relative}
-@media (max-width:550px){.farm-reference{grid-template-columns:1fr}.hero .intro{max-width:36ch}}

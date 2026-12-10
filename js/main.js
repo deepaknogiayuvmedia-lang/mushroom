@@ -1,147 +1,133 @@
-import { setupSmoothScroll } from './smooth-scroll.js';
-import { setupAnimations } from './animations.js';
-import { setupGrowth } from './growth-sequence.js';
-import { renderMushrooms } from './mushroom-viewer.js';
-import { renderInstagram } from './instagram.js';
+import { renderApprovedPosts } from './instagram.js';
+import { createPhotoStage } from './photo-stage.js';
+import { startScrollStory } from './scroll-animation.js';
 
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const root = document.documentElement;
-root.classList.add('js');
-if (!reduced && scrollY < 20 && !location.hash) {
-  document.querySelector('.loader').classList.add('visible');
+const stage = document.querySelector('#persistent-stage');
+const exploreLink = document.querySelector('.explore');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const status = { basket: 'checking', mushroom: 'checking', mode: 'loading', count: 0 };
+let renderer;
+let story;
+let debug;
+let progress = 0;
+let phase = 'filled-basket';
+
+function updateExploreLink() {
+  exploreLink.hidden = window.scrollY > 0;
 }
-const smooth = setupSmoothScroll(reduced);
 
-async function loadJson(path) {
-  const response = await fetch(path);
-  if (!response.ok) throw new Error('Could not load ' + path);
+window.addEventListener('scroll', updateExploreLink, { passive: true });
+window.addEventListener('pageshow', updateExploreLink);
+updateExploreLink();
+
+async function readData(url) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(url + ' HTTP ' + response.status);
   return response.json();
 }
 
-const menuToggle = document.querySelector('.menu-toggle');
-const menu = document.querySelector('#menu');
-function setMenu(open) {
-  menu.classList.toggle('open', open);
-  document.body.classList.toggle('menu-open', open);
-  menuToggle.setAttribute('aria-expanded', String(open));
-  menuToggle.textContent = open ? 'Close' : 'Menu';
-  if (open) smooth?.stop();
-  else smooth?.start();
-}
-menuToggle.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
-menu.addEventListener('click', event => {
-  if (event.target.closest('a')) setMenu(false);
-});
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && menu.classList.contains('open')) {
-    setMenu(false);
-    menuToggle.focus();
-  }
-});
-matchMedia('(min-width: 901px)').addEventListener('change', event => {
-  if (event.matches && menu.classList.contains('open')) setMenu(false);
-});
-
-const stations = [
-  ['Cultivation racks', 'Racks keep grow bags off the floor and leave room to inspect each batch.', 58, 45],
-  ['Growing bags', 'Bags hold the substrate. Openings give the mushrooms space to fruit once the medium is colonized.', 80, 53],
-  ['Ventilation', 'Fans exchange stale air for fresh air. Growers monitor airflow alongside humidity and temperature.', 19, 24],
-  ['Clean access and harvest', 'Clear aisles leave room for cleaning, inspections and moving freshly harvested mushrooms to packing and cold storage.', 30, 75]
-];
-const hotspotRegion = document.querySelector('.hotspots');
-stations.forEach(([name, description, x, y], index) => {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.textContent = '+';
-  button.setAttribute('aria-label', name);
-  button.setAttribute('aria-pressed', String(index === 0));
-  button.style.setProperty('--x', x + '%');
-  button.style.setProperty('--y', y + '%');
-  button.addEventListener('click', () => {
-    const active = hotspotRegion.querySelector('[aria-pressed="true"]');
-    const previous = window.Flip?.getState([button, active].filter(Boolean));
-    active?.setAttribute('aria-pressed', 'false');
-    button.setAttribute('aria-pressed', 'true');
-    document.querySelector('#farm-name').textContent = name;
-    document.querySelector('#farm-description').textContent = description;
-    if (!reduced && active !== button) {
-      if (previous) window.Flip.from(previous, {duration: .25, ease: 'power1.out'});
-      button.animate([{scale:'1'},{scale:'1.12'},{scale:'1'}], {duration:260});
+async function loadBrand() {
+  const { logo } = await readData('data/brand.json');
+  if (!logo) return;
+  const image = new Image();
+  image.src = logo;
+  image.alt = 'Forest Fungi™';
+  await image.decode();
+  document.querySelectorAll('[data-brand]').forEach(brand => {
+    const copy = image.cloneNode();
+    if (brand.closest('#site-header')) {
+      copy.alt = '';
+      brand.prepend(copy);
+    } else {
+      brand.replaceChildren(copy);
     }
+    brand.hidden = false;
   });
-  hotspotRegion.append(button);
-});
+}
 
-const contact = document.querySelector('#contact-form');
-const status = document.querySelector('#form-status');
-const draft = document.querySelector('#message-draft');
-const draftActions = document.querySelector('#draft-actions');
-contact.addEventListener('submit', event => {
-  event.preventDefault();
-  if (!contact.reportValidity()) return;
-  const fields = new FormData(contact);
-  const read = key => fields.get(key)?.trim() || '';
-  const invalid = ['name','city','subject','message'].find(key => !read(key));
-  if (invalid) {
-    status.textContent = 'Please enter ' + (invalid === 'message' ? 'a message.' : 'a ' + invalid + '.');
-    contact.elements.namedItem(invalid).focus();
-    return;
-  }
-  draft.value = [
-    'Subject: ' + read('subject'), '', read('message'), '', read('name'),
-    read('city'), read('email'), read('phone')
-  ].filter((line, index) => line || index < 4).join('\n');
-  draftActions.hidden = false;
-  status.textContent = 'Draft ready to copy and send on Instagram.';
-  draft.focus();
-});
-contact.addEventListener('input', event => {
-  if (event.target === draft || draftActions.hidden) return;
-  draftActions.hidden = true;
-  status.textContent = '';
-});
-document.querySelector('#copy-draft').addEventListener('click', async () => {
-  try {
-    await navigator.clipboard.writeText(draft.value);
-    status.textContent = 'Message copied.';
-  } catch {
-    draft.focus();
-    draft.select();
-    status.textContent = 'Draft selected. Use your device’s copy command.';
-  }
-});
-document.querySelector('#privacy-open').addEventListener('click', () => document.querySelector('#privacy').showModal());
-document.querySelector('#year').textContent = new Date().getFullYear();
-window.lucide?.createIcons();
+function report(value = progress, name = phase) {
+  progress = value;
+  phase = name;
+  if (!debug) return;
+  const canvas = document.querySelector('#mushroom-canvas');
+  debug.value = [
+    'Progress ' + value.toFixed(4) + ' · ' + name,
+    'Mode ' + status.mode + (motion.matches ? ' · reduced motion' : ''),
+    'Mushrooms ' + status.count,
+    'Basket model ' + status.basket,
+    'Mushroom model ' + status.mushroom,
+    'Canvas ' + canvas.width + ' × ' + canvas.height + (canvas.hidden ? ' (inactive)' : ''),
+    'Stage ' + stage.clientWidth + ' × ' + stage.clientHeight
+  ].join('\n');
+}
 
-setupAnimations(reduced);
-setupGrowth(reduced, smooth, loadJson);
-loadJson('data/mushrooms.json').then(items => renderMushrooms(items, reduced, smooth)).catch(() => {
-  document.querySelector('#species-track').textContent = 'The species guide could not be loaded. See the grower’s guide for learning resources.';
-  document.querySelector('.species-controls').hidden = true;
-});
-loadJson('data/instagram-posts.json').then(renderInstagram).catch(() => {});
-loadJson('data/brand.json').then(brand => {
-  if (brand.logo) {
-    const probe = new Image();
-    probe.onload = () => document.querySelectorAll('[data-brand]').forEach(slot => {
-      const logo = probe.cloneNode();
-      logo.alt = brand.name;
-      slot.replaceChildren(logo);
-    });
-    probe.src = brand.logo;
+if (new URLSearchParams(location.search).get('debug') === '1') {
+  const panel = document.createElement('aside');
+  panel.className = 'story-debug';
+  panel.setAttribute('aria-label', 'Scroll story diagnostics');
+  debug = document.createElement('output');
+  debug.setAttribute('aria-live', 'off');
+  panel.append(debug);
+  for (const percent of [0, 25, 50, 75, 100]) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = percent + '%';
+    button.addEventListener('click', () => story?.seek(percent / 100));
+    panel.append(button);
   }
-  if (brand.founder?.approved && brand.founder.bio) {
-    const bio = document.createElement('p');
-    bio.textContent = brand.founder.bio;
-    const target = document.querySelector('#founder-content');
-    target.replaceChildren(bio);
-    if (brand.founder.image) {
-      const photo = new Image();
-      photo.src = brand.founder.image;
-      photo.alt = brand.founder.alt || 'Forest Fungi founder';
-      photo.loading = 'lazy';
-      target.prepend(photo);
+  document.body.append(panel);
+  report();
+}
+
+function useRenderer(next) {
+  renderer?.dispose();
+  renderer = next;
+  document.documentElement.dataset.renderMode = next.mode;
+  status.mode = next.mode;
+  status.count = next.count;
+  if (!story) {
+    story = startScrollStory(value => renderer.draw(motion.matches ? 0 : value), report);
+  } else {
+    story.resize();
+  }
+}
+
+async function usePhotography() {
+  useRenderer(await createPhotoStage(stage));
+}
+
+async function initialize() {
+  const paths = await readData('data/scene-assets.json');
+  status.basket = paths.basket ? 'configured' : 'unavailable';
+  status.mushroom = paths.mushroom ? 'configured' : 'unavailable';
+  if (paths.basket && paths.mushroom && !motion.matches) {
+    try {
+      status.basket = status.mushroom = 'loading';
+      report();
+      const { createWebGLStage } = await import('./scene.js');
+      useRenderer(await createWebGLStage(stage, paths, () => {
+        status.basket = status.mushroom = 'loaded; WebGL context lost';
+        usePhotography().catch(reportStageError);
+      }));
+      status.basket = status.mushroom = 'loaded';
+      report();
+      return;
+    } catch (error) {
+      status.basket = status.mushroom = 'WebGL setup failed';
+      console.warn('Forest Fungi WebGL setup failed. Loading photographic layers.', error);
     }
   }
-}).catch(() => {});
+  await usePhotography();
+}
+
+function reportStageError(error) {
+  status.mode = 'stage unavailable';
+  report();
+  console.error('Forest Fungi stage could not load.', error);
+}
+
+window.addEventListener('resize', () => story?.resize());
+motion.addEventListener('change', () => story?.resize());
+loadBrand().catch(error => console.warn('Forest Fungi logo could not load.', error));
+renderApprovedPosts();
+initialize().catch(reportStageError);

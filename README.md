@@ -1,29 +1,38 @@
 # Forest Fungi™
 
-A static, responsive field guide to fungi with a scroll-driven oyster mushroom growth sequence.
+A single-page scroll story about white button mushrooms. One fixed stage holds the crate and 16 mushrooms across all eight chapters. GSAP ScrollTrigger directly controls the rise, spread and return in both directions.
 
 ## Run locally
 
-From this directory, run `node serve.mjs` and open [http://127.0.0.1:4173](http://127.0.0.1:4173). The site uses HTTP to load ES modules and JSON. Fonts, animation libraries and site media are bundled locally.
+```sh
+node serve.mjs
+```
 
-For static hosting, deploy `index.html`, `css/`, `js/`, `data/` and `assets/`. Set the Open Graph image to its absolute URL on the final domain. The message form validates locally and prepares a copyable draft for Instagram.
+Open [the local preview](http://127.0.0.1:4173/). The server defaults to port 4173 and accepts a `PORT` environment variable.
 
-## Update brand content
+Open [debug mode](http://127.0.0.1:4173/?debug=1) to see progress, phase, renderer, object and asset status, canvas and stage size, and jump controls. Reduced-motion mode keeps the photographic layers in their packed pose.
 
-- **Logo** — Save the original as `assets/images/brand/forest-fungi-logo.webp`, then set `logo` in `data/brand.json` to that path. The header, opening screen, story and footer load the same image at its original aspect ratio.
-- **Founder** — In `data/brand.json`, supply an approved `founder` object with `approved: true`, `bio`, and optional `image` and `alt`.
-- **Farm Diaries** — Add entries to `data/instagram-posts.json` using the provided schema. Set `approved: true` after approval, supply the original Instagram post or reel URL, add a caption and category, and provide authorized local media or set `embed: true` for a click-to-load Instagram embed.
-- **Species** — `data/mushrooms.json` contains seven educational profiles. To enable the optional Three.js viewer, provide a licensed GLB under `assets/models/` and add `"model": {"src":"assets/models/example.glb"}` to its species entry. For Draco-compressed models, also include a local decoder directory and set `dracoDecoder` to that directory with a trailing slash. The photograph remains available as the default display.
-- **Growth media** — `data/growth-media.json` lists the three reference stills and the 112 WebP frames extracted from Robert Fisher’s oyster mushroom time-lapse. The stills document separate examples. The sequence shows fruiting only.
+## Artwork and media
 
-The original logo, authorized Instagram archive, founder material and Forest Fungi facility photos were absent from the supplied files. The supplied Instagram profile could not be inspected. The site uses the brand name as text until the approved logo is added. The walkthrough identifies its illustration and names the separate farm shown in the USDA reference photographs.
+The asset audit found older editorial mushroom images, a composite crate image, and vendored Three.js, GSAP and ScrollTrigger. There were no basket or mushroom GLB/GLTF files and no isolated crate or button mushroom photos. The current renderer uses eight generated photographic WebP assets under `assets/images/story/`: six isolated mushroom views and separate rear and front crate layers. The crate front masks the mushroom stems as they settle into the crate.
 
-## Media and educational credits
+The header, hero and finale use the supplied logo at `assets/images/brand/forest-fungi-logo.png`, configured in `data/brand.json`.
 
-See [asset manifest](assets/manifest.json) for production assets, open-license references and generated image prompts. Reference JPEGs were resized and encoded as WebP. The time-lapse was sampled at six frames per second and resized for scroll playback.
+The Farm Diaries section links to the supplied Instagram profile. Populate `data/instagram-posts.json` with approved entries only, using `approved: true`, a profile post or reel URL, an approved image or reel poster under `assets/images/farm/`, alternative text and the approved caption. Include verified brand contact details in the footer once provided.
 
-- [ICAR-IIHR Mushroom Research Laboratory](https://mushroom.iihr.res.in/) and [mushroom production technologies](https://mushroom.iihr.res.in/wp-content/uploads/2025/10/Mushroom-production-technologies.pdf)
-- [Penn State Extension mushroom resources](https://extension.psu.edu/forage-and-food-crops/mushrooms) and [Agaricus production guide](https://extension.psu.edu/basic-procedures-for-agaricus-mushroom-growing)
-- [Cordyceps militaris cultivation research review](https://pmc.ncbi.nlm.nih.gov/articles/PMC8621325/)
-- [USDA FoodData Central, raw oyster mushrooms](https://fdc.nal.usda.gov/food-details/168580/nutrients)
-- [Penn State Extension saffron guide](https://extension.psu.edu/saffron-a-tale-of-red-gold-and-how-to-produce-your-own)
+## Enable the continuous 3D scene
+
+The two required GLB models were unavailable. Install the approved assets and set these paths in `data/scene-assets.json`.
+
+| Key | Path |
+| --- | --- |
+| `basket` | `assets/models/wooden-basket.glb` |
+| `mushroom` | `assets/models/white-button-mushroom.glb` |
+| `variants` | Optional array of mushroom variant paths |
+| `hdr` | Optional `assets/hdr/natural-studio.hdr` |
+
+Use Y-up models with PBR textures and an open rectangular basket. Calibrate the mushroom pack in `js/mushroom-arrangement.js` to the basket's actual interior, and validate the trajectory and gill pose with the chosen models. The optional HDR loader uses jsDelivr. A missing model configuration or unavailable WebGL uses the animated photographic stage. Missing model paths are left empty so the browser makes no model requests by default.
+
+`js/scroll-config.js` defines the phase keyframes. `js/scroll-animation.js` samples those poses for both renderers on progress changes and resize. Both renderers restore the exact opening transforms at the end.
+
+Educational references are linked alongside the corresponding sections.

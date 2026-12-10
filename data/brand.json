@@ -2,8 +2,8 @@
   "name": "FOREST FUNGI™",
   "tagline": "Cultivating Health. Naturally.",
   "philosophy": "Nature. Science. Wellness.",
-  "logo": null,
-  "expectedLogo": "assets/images/brand/forest-fungi-logo.webp",
+  "logo": "assets/images/brand/forest-fungi-logo.png",
+  "expectedLogo": "assets/images/brand/forest-fungi-logo.png",
   "instagram": "https://www.instagram.com/nishant_goriyana/",
   "founder": null
 }

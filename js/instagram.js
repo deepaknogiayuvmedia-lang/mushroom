@@ -1,67 +1,31 @@
-function element(tag, text) {
-  const node = document.createElement(tag);
-  if (text) node.textContent = text;
-  return node;
-}
-function approvedPostUrl(raw) {
+const instagram = 'https://www.instagram.com';
+
+export async function renderApprovedPosts() {
+  const gallery = document.querySelector('#instagram-posts');
   try {
-    const url = new URL(raw);
-    if (url.protocol === 'https:' && ['www.instagram.com','instagram.com'].includes(url.hostname) &&
-        /^\/(?:p|reel)\/[A-Za-z0-9_-]+\/?$/.test(url.pathname)) return url;
-  } catch {}
-  return null;
-}
-function localAsset(path) {
-  return typeof path === 'string' && /^assets\/(?:images|videos)\/[A-Za-z0-9/_-]+\.(webp|avif|jpg|jpeg|png|mp4|webm)$/i.test(path) ? path : null;
-}
-export function renderInstagram(data) {
-  const grid = element('div');
-  grid.className = 'diary-grid';
-  for (const post of data.posts) {
-    if (post.approved !== true) continue;
-    const url = approvedPostUrl(post.url);
-    if (!url) continue;
-    const card = element('article');
-    card.className = 'diary-post';
-    const videoSource = localAsset(post.video);
-    const imageSource = localAsset(post.image);
-    if (videoSource) {
-      const video = element('video');
-      video.controls = true;
-      video.playsInline = true;
-      video.preload = 'none';
-      video.src = videoSource;
-      if (imageSource) video.poster = imageSource;
-      card.append(video);
-    } else if (imageSource) {
-      const image = element('img');
-      image.loading = 'lazy';
-      image.src = imageSource;
-      image.alt = post.alt || '';
-      card.append(image);
+    const response = await fetch('data/instagram-posts.json');
+    if (!response.ok) return;
+    const { posts } = await response.json();
+    for (const { approved, image, alt, caption, url } of posts) {
+      if (approved !== true) continue;
+      if (typeof image !== 'string' || !/^assets\/images\/farm\/[\w.-]+$/i.test(image)) continue;
+      if (typeof url !== 'string' || !url.startsWith(instagram + '/')) continue;
+      const link = document.createElement('a');
+      link.href = url;
+      const photo = document.createElement('img');
+      photo.src = image;
+      photo.alt = alt || '';
+      photo.loading = 'lazy';
+      const text = document.createElement('span');
+      text.textContent = caption || 'View on Instagram';
+      link.append(photo, text);
+      gallery.append(link);
     }
-    card.append(element('h3', post.category), element('p', post.caption));
-    const link = element('a', 'View on Instagram');
-    link.href = url.href;
-    link.className = 'text-link';
-    link.target = '_blank';
-    link.rel = 'noopener';
-    card.append(link);
-    if (post.embed && !videoSource) {
-      const details = element('details');
-      details.append(element('summary','Load Instagram embed'));
-      details.addEventListener('toggle', () => {
-        if (!details.open || details.querySelector('iframe')) return;
-        const frame = element('iframe');
-        frame.title = 'Instagram ' + (post.category || 'post');
-        frame.src = new URL(url.pathname.replace(/\/$/,'') + '/embed/', url.origin).href;
-        frame.loading = 'lazy';
-        frame.allow = 'encrypted-media; fullscreen';
-        details.append(frame);
-      });
-      card.append(details);
+    if (gallery.childElementCount) {
+      document.querySelector('.diary-photo').hidden = true;
+      gallery.hidden = false;
     }
-    grid.append(card);
+  } catch {
+    // The editorial illustration and profile link are available without the gallery.
   }
-  if (grid.childElementCount) document.querySelector('#instagram-posts').replaceChildren(grid);
 }

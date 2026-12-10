@@ -19,6 +19,7 @@ const mime = {
   '.mp4': 'video/mp4',
   '.woff2': 'font/woff2',
   '.glb': 'model/gltf-binary',
+  '.hdr': 'application/octet-stream',
   '.wasm': 'application/wasm'
 };
 

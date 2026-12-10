@@ -4,11 +4,8 @@
   "postSchema": {
     "approved": false,
     "url": "",
-    "category": "",
     "caption": "",
     "image": null,
-    "video": null,
-    "alt": "",
-    "embed": false
+    "alt": ""
   }
 }
