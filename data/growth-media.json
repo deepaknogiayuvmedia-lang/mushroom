@@ -1,0 +1,37 @@
+{
+  "framePrefix": "assets/images/growth-sequence/frame-",
+  "frameCount": 112,
+  "stills": [
+    {
+      "src": "assets/images/growth-sequence/substrate.webp",
+      "label": "Reference photograph of a mushroom growing medium",
+      "author": "Lin Jian Yue (Colamc)",
+      "url": "https://commons.wikimedia.org/wiki/File:Mushroom_medium.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "src": "assets/images/growth-sequence/spawning.webp",
+      "label": "Reference photograph from Mother Fungi, Montana",
+      "author": "Preston Keres / USDA",
+      "url": "https://commons.wikimedia.org/wiki/File:20220526-FPAC-PJK-0426_TONED.jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "src": "assets/images/growth-sequence/mycelium.webp",
+      "label": "Oyster mycelium growing on coffee grounds",
+      "author": "Tobi Kellner",
+      "url": "https://commons.wikimedia.org/wiki/File:Oyster_mushroom_(Pleurotus_ostreatus)_mycelium_in_petri_dish_on_coffee_grounds.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  ],
+  "footage": {
+    "label": "Oyster mushroom fruiting time-lapse",
+    "author": "Robert Fisher",
+    "url": "https://commons.wikimedia.org/wiki/File:Oyster_Mushroom_Timelapse.webm",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+  }
+}

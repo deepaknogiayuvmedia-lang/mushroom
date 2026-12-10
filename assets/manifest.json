@@ -1,0 +1,116 @@
+{
+  "generated": {
+    "mode": "Built-in OpenAI image generation",
+    "assets": [
+      {
+        "paths": [
+          "assets/images/hero/forest-floor.webp"
+        ],
+        "prompt": "Photorealistic-natural website hero, wide landscape 3:2. Cinematic nature documentary macro photo, large real cream oyster mushroom cluster growing from moss on the right half, smaller orange Cordyceps militaris stalks at the lower right, forest soil and ferns, realistic gills and cap surfaces, warm golden shaft of sunlight from upper right through dawn mist, dark evergreen forest. Left half dark soft-focus clean negative space for ivory headlines. Sophisticated natural color grading, rich deep green shadows, premium botanical editorial, no text, no logo, no graphics."
+      },
+      {
+        "paths": [
+          "assets/images/mushrooms/oyster.webp",
+          "assets/images/cordyceps/jar.webp",
+          "assets/images/mushrooms/lions-mane.webp",
+          "assets/images/mushrooms/reishi.webp",
+          "assets/images/mushrooms/shiitake.webp",
+          "assets/images/mushrooms/button.webp"
+        ],
+        "prompt": "Use case photorealistic-natural. Asset: one photographic contact sheet with exactly six equal rectangular tiles in 3 columns and 2 rows, edge-to-edge, no borders, no typography. Each tile independent editorial closeup, subject centered, warm muted forest palette. Top left cream oyster mushrooms on moss; top middle orange Cordyceps militaris cultivated in clear jar; top right lion's mane cream cascading spines on wood. Bottom left brown glossy reishi shelves on wood; bottom middle shiitake brown cracked caps on log; bottom right white button mushrooms on compost. Documentary macro photography, botanically accurate, realistic organic textures. No lettering."
+      },
+      {
+        "paths": [
+          "assets/images/farm/grow-bag.webp",
+          "assets/images/farm/growing-room.webp",
+          "assets/images/laboratory/culture-room.webp",
+          "assets/images/saffron/crocus.webp"
+        ],
+        "prompt": "Single 2x2 contact sheet of four premium photorealistic editorial images, edge to edge, four equal tiles, no borders or words. Top left macro cultivated beige oyster mushrooms fruiting from a grow bag. Top right controlled mushroom growing room, realistic racks filled with growing bags and oyster mushrooms, subtle warmly lit foreground, industrial green shadows. Bottom left quiet mycology laboratory with glass culture jars and instruments. Bottom right macro violet Crocus sativus blooms with rich red stigmas, warm side lighting. Documentary realism, natural color, no people, no text, no watermark."
+      }
+    ]
+  },
+  "references": [
+    {
+      "paths": [
+        "assets/videos/oyster-fruiting.webm",
+        "assets/images/growth-sequence/frame-001.webp through frame-112.webp",
+        "assets/images/growth-sequence/fruiting-poster.webp"
+      ],
+      "creator": "Robert Fisher",
+      "source": "https://commons.wikimedia.org/wiki/File:Oyster_Mushroom_Timelapse.webm",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "changes": "Video sampled, resized and encoded as WebP frames. Original WebM included."
+    },
+    {
+      "paths": [
+        "assets/images/growth-sequence/substrate.webp"
+      ],
+      "creator": "Lin Jian Yue (Colamc)",
+      "source": "https://commons.wikimedia.org/wiki/File:Mushroom_medium.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Resized and encoded as WebP."
+    },
+    {
+      "paths": [
+        "assets/images/growth-sequence/mycelium.webp"
+      ],
+      "creator": "Tobi Kellner",
+      "source": "https://commons.wikimedia.org/wiki/File:Oyster_mushroom_(Pleurotus_ostreatus)_mycelium_in_petri_dish_on_coffee_grounds.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Encoded as WebP."
+    },
+    {
+      "paths": [
+        "assets/images/mushrooms/milky.webp"
+      ],
+      "creator": "Excited delirium (EXD)",
+      "source": "https://commons.wikimedia.org/wiki/File:Calocybe_indica_884511.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Resized and encoded as WebP."
+    },
+    {
+      "paths": [
+        "assets/images/growth-sequence/spawning.webp",
+        "assets/images/farm/harvest-reference.webp"
+      ],
+      "creator": "Preston Keres / USDA",
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:20220526-FPAC-PJK-0426_TONED.jpg",
+        "https://commons.wikimedia.org/wiki/File:20220526-FPAC-PJK-1673_TONED.jpg"
+      ],
+      "license": "Public domain",
+      "changes": "Resized and encoded as WebP."
+    }
+  ],
+  "pending": [
+    {
+      "path": "assets/images/brand/forest-fungi-logo.webp",
+      "asset": "Original approved brand logo"
+    },
+    {
+      "path": "assets/images/founder/",
+      "asset": "Verified founder biography and approved photos"
+    },
+    {
+      "path": "assets/images/instagram/",
+      "asset": "Authorized posts, captions and reel media"
+    },
+    {
+      "path": "assets/images/farm/",
+      "asset": "Approved Forest Fungi premises, handling and packaging footage"
+    },
+    {
+      "path": "assets/models/",
+      "asset": "Optional photorealistic licensed GLB assets"
+    },
+    {
+      "path": "assets/textures/",
+      "asset": "Optional model-specific PBR texture maps"
+    }
+  ]
+}
