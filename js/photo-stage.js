@@ -29,8 +29,15 @@ export async function createPhotoStage(stage) {
   const basketBack = photograph('crate-back.webp', 'crate-back');
   const basketFront = photograph('crate-front.webp', 'crate-front');
   const mushrooms = sprites.map(sprite => photograph('mushroom-' + sprite + '.webp', 'story-mushroom'));
-  await Promise.all([basketBack, basketFront, ...mushrooms].map(img => img.decode()));
+  const detailsReady = document.body.classList.contains('forest-experience')
+    ? import('./forest-details.js').then(({ createForestDetails }) => createForestDetails()).catch(error => {
+      console.warn('Forest Fungi environment details could not load.', error);
+    })
+    : null;
+  const photosReady = Promise.all([basketBack, basketFront, ...mushrooms].map(img => img.decode()));
+  const [details] = await Promise.all([detailsReady, photosReady]);
   layer.append(shadow, basketBack, ...mushrooms, basketFront);
+  if (details) layer.append(details.bed, details.scatter);
   stage.append(layer);
 
   function draw(progress) {
@@ -65,6 +72,7 @@ export async function createPhotoStage(stage) {
       mushrooms[i].style.transform = 'translate3d(' + x + 'px,' + -y + 'px,0) translate(-50%,-50%) rotateZ(' + rz + 'rad) rotateX(' + rx + 'rad) rotateY(' + ry + 'rad) scale(' + scale + ')';
       mushrooms[i].style.zIndex = 10 + Math.round(z * 3) + Math.floor(i / 4);
     });
+    details?.draw(progress, w, h, crateWidth, rimY, compact);
     return phase.id;
   }
 

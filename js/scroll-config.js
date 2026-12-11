@@ -23,6 +23,7 @@ function formation(x, y, width, height) {
 
 const same = (_, home) => home;
 const anatomy = formation(-.48, .3, .39, 3.1);
+const returnStart = document.body.classList.contains('forest-experience') ? .75 : .80;
 export const phases = [
   { id: 'filled-basket', start: 0, end: .10, mushrooms: same, packed: true },
   { id: 'rise', start: .10, end: .25, mushrooms: formation(0, .03, .86, 3.35), arc: 1.0, stagger: .23 },
@@ -31,7 +32,7 @@ export const phases = [
     : anatomy(i, home), arc: .26, hold: .35 },
   { id: 'cultivation', start: .40, end: .55, mushrooms: formation(.54, .45, .40, 3.4), arc: .36, hold: .35 },
   { id: 'nutrition', start: .55, end: .70, mushrooms: formation(0, .15, .92, 3.65), arc: .25, hold: .35 },
-  { id: 'diaries', start: .70, end: .80, mushrooms: formation(0, -.1, .98, 3.8), arc: .21, hold: .25 },
-  { id: 'return', start: .80, end: .95, mushrooms: same, arc: .70, stagger: .18, packed: true },
+  { id: 'diaries', start: .70, end: returnStart, mushrooms: formation(0, -.1, .98, 3.8), arc: .21, hold: .25 },
+  { id: 'return', start: returnStart, end: .95, mushrooms: same, arc: .70, stagger: .18, packed: true },
   { id: 'final-basket', start: .95, end: 1, mushrooms: same, packed: true }
 ].map(phase => ({ ...phase, camera, target, basket }));

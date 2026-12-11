@@ -30,11 +30,7 @@
   .cultivation .steps li { break-inside: avoid; font-size: .9rem; line-height: 1.48; }
   .cultivation .section-copy > p { line-height: 1.48; }
   .diary-photo img { max-height: 28svh; object-fit: cover; }
-  .closing .site-footer {
-    position: absolute; bottom: 38svh; inset-inline: 0;
-    justify-content: center; background: transparent; color: var(--forest);
-  }
-  .closing .site-footer nav { justify-content: center; }
+  .site-footer, .site-footer nav { justify-content: center; }
   .section-copy, .intro-inner, .nutrition-inner { text-shadow: 0 0 5px var(--ivory), 0 0 12px var(--ivory); }
   html[data-render-mode] :is(.section-copy, .nutrition-inner, .intro-inner)::before { inset-inline: 0; background: #f7f3e9b0; }
 }

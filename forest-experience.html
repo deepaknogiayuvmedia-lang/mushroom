@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3e9">
+  <meta name="description" content="Learn about mushroom cultivation and nutrition at Forest Fungi Mushroom Farm in Jaipur, Rajasthan. Explore Button, Oyster, Cordyceps and Saffron Mushroom.">
+  <title>Forest Experience | Forest Fungi</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/tailwind.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script type="importmap">
+    {"imports":{"three":"./js/vendor/three/build/three.module.js","three/addons/":"./js/vendor/three/examples/jsm/"}}
+  </script>
+  <script defer src="js/vendor/gsap.min.js"></script>
+  <script defer src="js/vendor/ScrollTrigger.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body id="top" class="forest-experience">
+  <a class="skip" href="#scroll-story">Skip to content</a>
+  <header class="site-header" id="site-header">
+    <a class="brand" data-brand href="index.html" aria-label="Forest Fungi home">
+      <span>Forest Fungi<sup>™</sup><small>Cultivating Health. Naturally.</small></span>
+    </a>
+    <nav aria-label="Main navigation" class="flex items-center">
+      <a href="#anatomy">Anatomy</a>
+      <a href="#cultivation">Cultivation</a>
+      <a href="#nutrition">Nutrition</a>
+      <a href="#farm-diaries">Farm diaries</a>
+      <a href="#mushroom-types">Types</a>
+    </nav>
+    <a class="header-social" href="https://www.instagram.com/forestfungiofficial/?__d=1%252F" aria-label="Forest Fungi on Instagram">Instagram <span aria-hidden="true">↗</span></a>
+  </header>
+  <div id="persistent-stage" aria-hidden="true">
+    <canvas id="mushroom-canvas" hidden></canvas>
+  </div>
+  <main>
+  <div id="scroll-story">
+    <section id="hero" class="hero phase" aria-labelledby="hero-title">
+      <div class="hero-copy text-center">
+       
+        <h1 id="hero-title">Fresh. Pure.<br><em>Naturally Grown.</em></h1>
+        <p class="hero-description">Discover the extraordinary world of white button mushrooms.</p>
+        <p class="species">Agaricus bisporus</p>
+      </div>
+      <a class="explore" href="#about"><span aria-hidden="true">↓</span> Explore the journey</a>
+    </section>
+    <section id="about" class="phase intro text-center">
+      <div class="intro-inner">
+        <p class="eyebrow"><span></span> OUR PHILOSOPHY <span></span></p>
+        <h2>Rooted in Nature.<br><em>Powered by Science.</em></h2>
+        <p>Nature. Science. Wellness. The Forest Fungi™ philosophy brings together an appreciation for mushrooms, curiosity about how they grow, and a place for them at the everyday table.</p>
+      </div>
+    </section>
+    <section id="anatomy" class="phase editorial anatomy">
+      <div class="shell split">
+        <figure class="specimen" aria-label="Illustrated view of the cap, exposed gills and stem of a mature white button mushroom">
+          <img src="assets/images/reference/mushroom-anatomy.jpg" alt="An open white button mushroom tipped toward the viewer to show its gills" width="1536" height="1024" loading="lazy">
+          <span class="annotation cap" aria-hidden="true">Cap</span>
+          <span class="annotation gills" aria-hidden="true">Gills</span>
+          <span class="annotation stem" aria-hidden="true">Stem</span>
+        </figure>
+        <div class="section-copy">
+          <p class="eyebrow">MUSHROOM ANATOMY</p>
+          <h2>Small in Size.<br><em>Extraordinary by Nature.</em></h2>
+          <dl class="ruled-list">
+            <div><dt>Cap</dt><dd>Pale and rounded when young, the cap spreads as the mushroom matures.</dd></div>
+            <div><dt>Stem</dt><dd>The firm central stem, or stipe, supports the cap.</dd></div>
+            <div><dt>Gills</dt><dd>These thin plates under the cap turn from pinkish to dark brown as the mushroom matures.</dd></div>
+            <div><dt>Basidia</dt><dd>Microscopic cells lining the gills produce spores.</dd></div>
+          </dl>
+          <a class="source" href="https://mushroomexpert.com/agaricus_bisporus.html">Species reference · MushroomExpert</a>
+        </div>
+      </div>
+    </section>
+    <section id="cultivation" class="phase editorial cultivation">
+      <div class="shell split">
+        <div class="section-copy">
+          <p class="eyebrow">MUSHROOM CULTIVATION</p>
+          <h2>The Science Behind <em>Every Harvest.</em></h2>
+          <p>White button mushrooms grow on prepared compost. Each step helps the fungus move from a network of mycelium to a crop ready to pick.</p>
+          <ol class="steps">
+            <li><strong>Compost preparation</strong> Prepare and condition the growing substrate.</li>
+            <li><strong>Spawning</strong> Mix mushroom spawn into the compost.</li>
+            <li><strong>Colonization</strong> Allow the mycelium to spread through the substrate.</li>
+            <li><strong>Casing</strong> Cover the colonized compost with a moist casing layer.</li>
+            <li><strong>Pin formation</strong> Manage the growing-room climate as tiny mushrooms emerge.</li>
+            <li><strong>Fruiting</strong> Allow pins to develop into harvestable mushrooms.</li>
+            <li><strong>Harvesting</strong> Pick mature mushrooms in successive flushes.</li>
+          </ol>
+          <a class="source" href="https://extension.psu.edu/basic-procedures-for-agaricus-mushroom-growing">Cultivation reference · Penn State Extension</a>
+        </div>
+        <figure class="editorial-photo">
+          <img src="assets/images/farm/growing-room-illustration.jpg" alt="White button mushrooms growing in a bed of dark casing" width="1536" height="1024" loading="lazy">
+          <figcaption>Illustration of a white button mushroom growing bed</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="nutrition" class="phase nutrition text-center">
+      <div class="nutrition-inner">
+        <p class="eyebrow"><span></span> FROM THE KITCHEN <span></span></p>
+        <h2>Naturally <em>Nutritious.</em></h2>
+        <p>White button mushrooms provide B vitamins and minerals such as potassium and selenium. Their mild flavor works in soups, skillet dishes and roasts.</p>
+        <dl class="nutrition-grid">
+          <div><dd>22</dd><dt>kcal</dt></div>
+          <div><dd>3.09 g</dd><dt>Protein</dt></div>
+          <div><dd>1.0 g</dd><dt>Dietary fiber</dt></div>
+        </dl>
+        <a class="source" href="https://fdc.nal.usda.gov/food-details/169251/nutrients">Per 100 g raw · USDA FoodData Central</a>
+      </div>
+    </section>
+    <section id="farm-diaries" class="phase editorial diaries">
+      <div class="shell split">
+        <figure class="editorial-photo diary-photo">
+          <img src="assets/images/farm/growing-room-illustration.jpg" alt="Illustrative view across a bed of white button mushrooms" width="1536" height="1024" loading="lazy">
+          <figcaption>Growing-room illustration</figcaption>
+        </figure>
+        <div class="section-copy">
+          <p class="eyebrow">FARM DIARIES</p>
+          <h2>Stories from the <em>Growing Room.</em></h2>
+          <p>Look closely at a growing bed and you may see tiny pins alongside larger mushrooms. Growers call each wave of mushrooms ready for harvest a flush.</p>
+          <div class="farm-details">
+            <h3>Forest Fungi Mushroom Farm</h3>
+            <dl class="ruled-list">
+              <div><dt>Types</dt><dd>Button | Oyster | Cordyceps | Saffron Mushroom</dd></div>
+              <div><dt>Location</dt><dd>Jaipur, Rajasthan</dd></div>
+              <div><dt>Phone</dt><dd><a class="farm-phone" href="tel:+918619416298">+91 86194 16298</a></dd></div>
+            </dl>
+            <a class="outline-link" href="https://www.instagram.com/forestfungiofficial/?__d=1%252F">Visit the Instagram profile</a>
+          </div>
+        </div>
+        <div class="post-gallery" id="instagram-posts" hidden></div>
+      </div>
+    </section>
+    <section id="mushroom-types" class="mushroom-types" aria-labelledby="mushroom-types-title">
+      <div class="shell">
+        <h2 id="mushroom-types-title">Mushroom <em>Types</em></h2>
+        <div class="mushroom-types-grid">
+          <article class="mushroom-type">
+            <img src="assets/images/mushroom-types/button.png" alt="White button mushrooms with smooth, rounded caps" width="500" height="500" loading="lazy" decoding="async">
+            <h3>Button</h3>
+            <p class="species"><i>Agaricus bisporus</i></p>
+            <p>Round white caps with a mild flavor, often used in soups, stir-fries and curries.</p>
+          </article>
+          <article class="mushroom-type">
+            <img src="assets/images/mushroom-types/oyster.png" alt="Cluster of oyster mushrooms with overlapping fan-shaped caps" width="500" height="500" loading="lazy" decoding="async">
+            <h3>Oyster</h3>
+            <p class="species"><i>Pleurotus ostreatus</i></p>
+            <p>Fan-shaped caps grow in clusters and have a tender texture when cooked.</p>
+          </article>
+          <article class="mushroom-type">
+            <img src="assets/images/mushroom-types/cordyceps.png" alt="Cluster of slender orange Cordyceps fruiting bodies" width="500" height="500" loading="lazy" decoding="async">
+            <h3>Cordyceps</h3>
+            <p class="species"><i>Cordyceps militaris</i></p>
+            <p>This species forms slender, orange, club-shaped fruiting bodies.</p>
+          </article>
+          <article class="mushroom-type">
+            <img src="assets/images/mushroom-types/saffron.png" alt="Saffron milk cap mushrooms with orange caps and concentric bands" width="500" height="500" loading="lazy" decoding="async">
+            <h3>Saffron Mushroom</h3>
+            <p class="species"><i>Lactarius deliciosus</i></p>
+            <p>The saffron milk cap has orange gills and often shows darker rings across its cap.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="harvesting" class="phase editorial freshness">
+      <div class="shell split">
+        <div class="section-copy">
+          <p class="eyebrow">HARVEST &amp; HANDLING</p>
+          <h2>Freshly Harvested.<br><em>Naturally Grown.</em></h2>
+          <p>Button mushrooms bruise easily. Gentle handling and prompt cooling help preserve their color and firmness after picking.</p>
+          <p>At home, refrigerate them and use them promptly. Look for firm caps and a fresh surface when shopping.</p>
+          <a class="source" href="https://postharvest.ucdavis.edu/produce-facts-sheets/mushroom">Storage reference · UC Davis Postharvest Research and Extension</a>
+        </div>
+      </div>
+    </section>
+    <section id="finale" class="phase closing text-center">
+      <div class="closing-copy">
+        
+        <h2>From Our Forest <em>to Your Table.</em></h2>
+        <p>Nature. Science. Wellness.</p>
+      </div>
+    </section>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <span>© 2026 Forest Fungi™</span>
+    <nav aria-label="Footer navigation"><a href="index.html">Home</a><a href="#anatomy">Anatomy</a><a href="#cultivation">Cultivation</a><a href="#nutrition">Nutrition</a><a href="#farm-diaries">Farm diaries</a><a href="#mushroom-types">Types</a><a href="https://www.instagram.com/forestfungiofficial/?__d=1%252F">Instagram</a></nav>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

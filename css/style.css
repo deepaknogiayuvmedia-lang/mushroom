@@ -34,17 +34,33 @@ figure, dl, dd { margin: 0; }
 .header-social { justify-self: end; border: 1px solid #c6b680; padding: .53rem .9rem; }
 .header-social span { margin-left: .15rem; }
 .site-header a:hover, .source:hover { text-decoration: underline; text-underline-offset: .25em; }
-#persistent-stage { position: fixed; inset: 0; width: 100%; height: 100dvh; z-index: 1; pointer-events: none; overflow: hidden; background: radial-gradient(ellipse at 50% 87%, #ebdfc9 0%, transparent 58%); }
+#persistent-stage {
+  position: fixed; inset: 0; width: 100%; height: 100dvh; z-index: 1; pointer-events: none; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 87%, #ebdfc9 0%, transparent 58%);
+}
+.forest-experience #persistent-stage {
+  --forest-background: url("../assets/images/environment/forest-background.webp");
+  background: radial-gradient(ellipse 67% 52% at 50% 37%, #faf5e9ae 18%, transparent 100%),
+    var(--forest-background) center bottom / cover no-repeat, var(--ivory);
+}
+@media (max-width: 680px) and (orientation: portrait) {
+  .forest-experience #persistent-stage { --forest-background: url("../assets/images/environment/forest-background-portrait.webp"); }
+}
 #mushroom-canvas { display: block; width: 100%; height: 100%; }
 #scroll-story { position: relative; z-index: 2; }
-#scroll-story section { position: relative; min-height: max(100svh, calc(var(--span, 15) * 10svh)); background: transparent; }
+#scroll-story .phase { position: relative; min-height: max(100svh, calc(var(--span, 15) * 10svh)); background: transparent; }
 .photo-stage { position: absolute; inset: 0; perspective: 1000px; }
 .photo-stage img { position: absolute; user-select: none; max-width: none; }
 .crate-back, .crate-front { left: 50%; bottom: var(--crate-bottom); width: var(--crate-width); transform: translateX(-50%); }
 .crate-back { z-index: 2; }
 .crate-front { z-index: 40; }
 .basket-shadow { position: absolute; left: 50%; bottom: calc(var(--crate-bottom) - 9px); width: calc(var(--crate-width) * .86); height: 23px; transform: translateX(-50%); z-index: 1; border-radius: 50%; background: #69482974; filter: blur(13px); }
+.forest-experience .basket-shadow { left: 49%; bottom: calc(var(--crate-bottom) - 11px); width: calc(var(--crate-width) * 1.08); height: 30px; background: radial-gradient(ellipse, #302215c9 14%, #42321b65 43%, transparent 74%); filter: blur(4px); }
+.basket-soil, .forest-scatter { position: absolute; inset: 0; width: 100%; height: 100%; }
+.basket-soil { z-index: 4; }
+.forest-scatter { z-index: 30; }
 .story-mushroom { top: 0; left: 0; width: 100px; height: 100px; object-fit: contain; transform-origin: center; }
+.forest-experience .crate-front { filter: drop-shadow(0 5px 5px #38271043); }
 .hero { --span: 10; text-align: center; display: flex; justify-content: center; align-items: flex-start; }
 .hero-copy, .closing-copy { position: relative; padding: max(7.5rem, 14svh) 1.25rem 0; }
 .story-logo { margin: 0 auto .8rem; }
@@ -61,6 +77,8 @@ h2 em { color: var(--leaf); }
 .species { color: var(--wood); margin: .16rem auto 0; font: italic 500 1.38rem/1.1 var(--heading); }
 .explore { position: absolute; z-index: 2; bottom: max(.25rem, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: .6rem; font-size: .73rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
 .explore span { display: grid; place-items: center; width: 2rem; height: 2rem; border: 1px solid var(--rule); border-radius: 50%; font-size: 1rem; }
+.forest-experience .explore { color: var(--ivory); text-shadow: 0 1px 4px #21170d, 0 0 12px #21170d; }
+.forest-experience .explore span { border-color: #f7f3e999; }
 .intro, .nutrition { text-align: center; padding: clamp(4.7rem, 9vw, 9rem) 1.25rem; }
 .intro-inner, .nutrition-inner { position: relative; z-index: 2; max-width: 730px; margin: auto; }
 .intro p:last-child, .nutrition-inner > p:not(.eyebrow) { max-width: 535px; margin: 1.35rem auto 0; }
@@ -85,6 +103,10 @@ h2 em { color: var(--leaf); }
 .ruled-list { margin-top: 1.4rem; }
 .ruled-list > div { display: grid; grid-template-columns: 5.6rem 1fr; gap: .6rem; border-top: 1px solid var(--rule); padding: .65rem 0; }
 .ruled-list dt, .steps strong { font-weight: 800; }
+.farm-details { margin-top: 1.25rem; }
+.farm-details h3 { margin: 0; font: 500 clamp(1.45rem, 2.5vw, 2.15rem)/1.15 var(--heading); }
+.farm-details .ruled-list { margin-top: .55rem; }
+.farm-phone { text-decoration: underline; text-underline-offset: .2em; white-space: nowrap; }
 .source { display: inline-block; margin-top: 1rem; text-decoration: underline; text-underline-offset: .2em; font-size: .79rem; }
 .steps { padding-left: 1.3rem; margin: 1rem 0 0; list-style: decimal-leading-zero; }
 .steps li { padding: .37rem 0 .37rem .2rem; }
@@ -112,6 +134,35 @@ figcaption { font-size: .76rem; margin-top: .5rem; color: #4d5539; }
 .site-footer { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .75rem 1rem; padding: 1rem clamp(1.25rem, 5vw, 5rem); color: var(--ivory); background: #192b16; font-size: .76rem; }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
 .site-footer a:hover { text-decoration: underline; }
+.mushroom-types {
+  position: relative; z-index: 2; scroll-margin-top: 6.75rem;
+  padding: clamp(3.5rem, 8vw, 7rem) 0; border-top: 1px solid var(--rule);
+}
+.mushroom-types-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+  gap: clamp(1.25rem, 3vw, 2.75rem); margin-top: 2rem;
+}
+.mushroom-type {
+  min-width: 0; padding: clamp(.7rem, 1.6vw, 1.25rem); border-radius: 1rem;
+  border: 1px solid #fffdf1ac;
+  background: linear-gradient(155deg, #fffaf18c, #f7f3e94d);
+  backdrop-filter: blur(9px);
+  box-shadow: 0 8px 24px #30221514, inset 0 1px 0 #fffdf199;
+}
+.mushroom-type img {
+  width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; padding: 8%;
+}
+.mushroom-types h2, .mushroom-type h3, .mushroom-type p {
+  text-shadow: 0 0 6px var(--ivory), 0 0 14px var(--ivory);
+}
+.mushroom-type h3 { margin: .85rem 0 .28rem; font: 500 1.9rem/1.05 var(--heading); }
+.mushroom-type .species { margin: 0; font-size: 1.12rem; }
+.mushroom-type p:last-child { margin: .6rem 0 0; font-size: .93rem; }
+@media (max-width: 680px) {
+  .mushroom-types-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem .85rem; }
+  .mushroom-type h3 { font-size: 1.45rem; }
+  .mushroom-type p:last-child { font-size: .84rem; }
+}
 .intro, .nutrition, .editorial { padding-top: clamp(7.25rem, 16svh, 12rem); border-top: 0; }
 .diaries { --span: 10; }
 .cultivation { --span: 19.5; }
@@ -124,6 +175,7 @@ html[data-render-mode] :is(.section-copy, .nutrition-inner, .intro-inner)::befor
   content: ""; position: absolute; z-index: -1; pointer-events: none;
   inset: -.6rem -1.3rem; background: #f7f3e9df; filter: blur(1.1rem);
 }
+html[data-render-mode] :where(.forest-experience) :is(.section-copy, .nutrition-inner, .intro-inner)::before { background: #f7f3e9ef; }
 .freshness .split { grid-template-columns: minmax(0, 610px); justify-content: center; text-align: center; }
 @media (prefers-reduced-motion: no-preference) {
   html[data-render-mode] .anatomy .specimen,
